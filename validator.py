@@ -1,6 +1,9 @@
 import json
+import os
 
 with open("config.json") as f:
     data = json.load(f)
 
-print("Service validated:", data["service"])
+env = os.environ.get("DEPLOY_ENV", "staging")
+assert env in data["allowed_envs"]
+print("Validated target environment:", env)
