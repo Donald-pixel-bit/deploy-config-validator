@@ -1,0 +1,14 @@
+name: Environment Deployment Gate
+
+on: [push, workflow_dispatch]
+
+jobs:
+  deploy-production:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate production target
+        env:
+          DEPLOY_ENV: ${{ vars.DEPLOY_ENV }}
+        run: python3 validator.py
